@@ -1,0 +1,66 @@
+.scroller {
+	display: none;
+	pointer-events: none;
+	opacity: 0;
+	position: fixed;
+	top: 50%;
+	right: var(--scroller-distance-right, 16px);
+	padding: var(--scroller-background-padding-y, 12px) var(--scroller-background-padding-x, 12px);
+	background-color: transparent;
+	transform: translateY(-50%);
+	transform-origin: center;
+	transition-duration: var(--scroller-transition-duration, 0.4s);
+	transition-property: opacity, visibility;
+	z-index: 2500;
+
+	.scroller_distance {
+		position: relative;
+		height: var(--scroller-height, 6px);
+		width: var(--scroller-width, 150px);
+		background-color: var(--scroller-distance-color, #00000014);
+		border-radius: var(--scroller-border-radius, 0);
+		cursor: pointer;
+		transition: background-color 0.3s ease;
+		z-index: 1;
+	}
+
+	.scroller_indicator {
+		position: absolute;
+		top: 0;
+		width: 100%;
+		min-height: var(--scroller-width, 6px);
+		background-color: var(--scroller-indicator-color, #0d0d0d);
+		border-radius: var(--scroller-border-radius, 0);
+		transition: top 0.3s ease-out, height 0.3s ease-out;
+	}
+
+	&.is-stopped {
+		opacity: 0 !important;
+		pointer-events: none;
+		visibility: hidden;
+	}
+
+	@media (hover) {
+		&:not(.is-stopped) {
+			&:hover,
+			&:active,
+			&:focus,
+			&.is-key-press {
+				opacity: 1 !important;
+			}
+		}
+	}
+}
+
+html:not(.has-reduced-motion) {
+	.scroller {
+		@media (min-width: 1280px) {
+			display: flex;
+			pointer-events: auto;
+		}
+	}
+
+	&.lenis-scrolling .scroller {
+		opacity: 1;
+	}
+}
